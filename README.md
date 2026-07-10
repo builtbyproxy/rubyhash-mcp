@@ -7,6 +7,11 @@ MCP server for [RubyHash](https://rubyhash.dev). Gives any MCP-capable agent (Cl
 
 Everything runs locally in the server process. Nothing is uploaded, logged, or stored, the same privacy promise as [rubyhash.dev](https://rubyhash.dev).
 
+## Tools
+
+- `ruby_hash_diff`: Compare two Ruby hash literals, or paste raw failing Minitest/RSpec output, and get a structured report: changed values with before and after, added and removed keys, and explicit type changes (nil to String, Integer to Float, symbol keys vs string keys).
+- `ruby_to_json`: Convert a Ruby hash or array literal (hashrockets, symbol keys, shorthand syntax, nesting, nil/true/false) to clean JSON with alphabetically sorted keys.
+
 ## Why an agent would want this
 
 When a Ruby test fails on two large nearly identical hashes, comparing them by reading is slow and error prone, for humans and for language models. A 40-key nested hash diff burns context and invites mistakes. This server does the comparison with a real recursive descent parser and hands back only the differences, deterministically.
