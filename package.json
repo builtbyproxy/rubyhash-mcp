@@ -1,0 +1,38 @@
+{
+  "name": "rubyhash-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for RubyHash (rubyhash.dev): diff two Ruby hashes from failing Minitest/RSpec output and convert Ruby hash literals to sorted JSON. Runs entirely locally, nothing is uploaded.",
+  "type": "module",
+  "bin": {
+    "rubyhash-mcp": "src/server.mjs"
+  },
+  "files": [
+    "src/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "ruby",
+    "rails",
+    "minitest",
+    "rspec",
+    "hash",
+    "diff",
+    "testing",
+    "debugging"
+  ],
+  "author": "Lachlan Young (https://lachlanyoung.dev)",
+  "license": "MIT",
+  "homepage": "https://rubyhash.dev/agents",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  },
+  "scripts": {
+    "test": "node --test src/ruby-hash-tools.test.mjs",
+    "start": "node src/server.mjs"
+  }
+}
